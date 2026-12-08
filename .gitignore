@@ -1,0 +1,6 @@
+# NEVER commit secrets or local DB
+admin_token.txt
+*.db
+__pycache__/
+*.pyc
+.env
