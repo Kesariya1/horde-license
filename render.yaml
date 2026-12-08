@@ -1,3 +1,7 @@
+databases:
+  - name: horde-db
+    plan: free
+
 services:
   - type: web
     name: horde-license
@@ -6,9 +10,11 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: python licserver.py
     envVars:
-      - key: LIC_ADMIN_TOKEN
-        sync: false          # set this yourself in the dashboard (secret)
       - key: DATABASE_URL
-        sync: false          # paste your free Neon Postgres URL here
+        fromDatabase:
+          name: horde-db
+          property: connectionString
+      - key: LIC_ADMIN_TOKEN
+        sync: false            # tu dashboard me apna token paste karega (secret)
       - key: LIC_DEFAULT_DAYS
         value: "30"
